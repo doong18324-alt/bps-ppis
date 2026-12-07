@@ -54,6 +54,53 @@ function viewStart(){
     var pid=g('pid').value.trim().toUpperCase();
     if(!/^(SP|FM)-\d{3}$/.test(pid)){g('err').innerHTML='<div class="warn">가명ID 형식을 확인해 주십시오.</div>';return;}
     R={meta:{pid:pid,group:pid.slice(0,2),wave:g('wave').value,staff:g('staff').value.trim(),start:isoNow(),responseKey:pid+'_'+g('wave').value+'_'+Date.now(),version:CFG.version||''},ans:{},page:0};
+    if(R.meta.wave==='S1'){viewElig();return;}
+    lsSet(LS,R);viewIntro();
+  };
+}
+
+/* ---------- 선정·제외기준 확인(연구진, S1) ---------- */
+var ELIG_IN=[
+  ['elig_in1','만 19세 이상 64세 이하이다.'],
+  ['elig_in2','3개월 이상 지속되는 통증이 있다.'],
+  ['elig_in3','최근 1주 평균 통증이 NRS 3점 이상이다.'],
+  ['elig_in4',{SP:'의료기관에서 골절·종양·감염·염증성 척추질환·신경근병증 등 특이적 원인이 배제된 비특이적 요통 또는 목통증이 있다(진단서·소견서 등으로 확인).',FM:'ACR 2016 개정 기준을 충족한다(WPI 7점 이상 및 SSS 5점 이상, 또는 WPI 4~6점 및 SSS 9점 이상, 5개 부위 중 4개 이상의 광범위 통증, 증상 3개월 이상 지속).'}],
+  ['elig_in5','연구 설명을 이해하고 서면동의를 하였다.']
+];
+var ELIG_EX=[
+  ['elig_ex1','설명되지 않는 체중 감소, 발열·야간 발한, 최근 중대 외상, 척수 압박이 의심되는 신경학적 징후 등 심각한 기저 병리의 적신호가 있다.'],
+  ['elig_ex2','이차성 섬유근통 또는 염증성·자가면역 류마티스질환이 있다.'],
+  ['elig_ex3','결과 평가를 교란할 수 있는 유의한 신경학적 질환이 있다.'],
+  ['elig_ex4','조절되지 않는 중증 정신질환이 있다(안정된 경도~중등도의 우울·불안은 해당하지 않음).'],
+  ['elig_ex5','척추 수술을 받았다.'],
+  ['elig_ex6','임신 또는 수유 중이다.'],
+  ['elig_ex7','알코올·약물 남용이 있다.'],
+  ['elig_ex8','최근 6개월 이내 체계적인 운동 또는 물리치료 프로그램에 참여하였다.'],
+  ['elig_ex9','연구 기간 중 약물치료 변경이 예정되어 있다.'],
+  ['elig_ex10','두피 상처·피부질환 등으로 fNIRS 측정이 불가능하다.'],
+  ['elig_ex11','과제 수행이 불가능한 인지장애가 있다.'],
+  ['elig_ex12','압력 자극 부위의 피부 손상·감염이 있거나, 출혈 경향 또는 항응고제 복용으로 압력 자극 후 멍의 위험이 크다.'],
+  ['elig_ex13','연구진이 교과목 담당·지도·평가를 맡고 있는 학생이거나 연구진과 고용관계에 있다.']
+];
+function eligText(t){return typeof t==='string'?t:t[R.meta.group];}
+function viewElig(){
+  var E={};
+  function row(x){return '<div class="q" data-e="'+x[0]+'"><div class="qt">'+esc(eligText(x[1]))+'</div><div class="opts inline"><button class="opt" data-v="1">예</button><button class="opt" data-v="0">아니오</button></div></div>';}
+  var h='<div class="wrap"><div class="top"><div class="brand">연구진 화면 · '+esc(R.meta.pid)+' · S1</div></div><h1>선정·제외기준 확인</h1><p class="sub">연구담당자가 면담과 확인 자료로 판정합니다. 모든 항목에 답해야 등록할 수 있습니다.</p>';
+  h+='<div class="card"><h2>선정기준</h2><p class="muted">모두 예여야 합니다.</p>'+ELIG_IN.map(row).join('')+'</div>';
+  h+='<div class="card"><h2>제외기준</h2><p class="muted">모두 아니오여야 합니다.</p>'+ELIG_EX.map(row).join('')+'</div>';
+  h+='<div id="err"></div><div class="row end mt"><button class="btn sec" id="back">이전</button><button class="btn" id="ok">판정</button></div></div>';
+  $app.innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-e]'),function(q){
+    Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(b){b.onclick=function(){E[q.dataset.e]=+b.dataset.v;Array.prototype.forEach.call(q.querySelectorAll('.opt'),function(x){x.classList.toggle('on',x===b);});};});
+  });
+  document.getElementById('back').onclick=viewStart;
+  document.getElementById('ok').onclick=function(){
+    var all=ELIG_IN.concat(ELIG_EX),miss=all.filter(function(x){return E[x[0]]===undefined;});
+    if(miss.length){document.getElementById('err').innerHTML='<div class="warn">응답하지 않은 항목이 '+miss.length+'개 있습니다.</div>';return;}
+    var fail=ELIG_IN.filter(function(x){return E[x[0]]!==1;}).map(function(x){return '선정 '+x[0].slice(7);}).concat(ELIG_EX.filter(function(x){return E[x[0]]!==0;}).map(function(x){return '제외 '+x[0].slice(7);}));
+    if(fail.length){document.getElementById('err').innerHTML='<div class="warn">등록할 수 없습니다. 해당 항목: '+esc(fail.join(', '))+'. 선별 기록지에 사유를 기록해 주십시오.</div>';return;}
+    all.forEach(function(x){R.meta[x[0]]=E[x[0]];});R.meta.elig_ok=1;R.meta.elig_time=isoNow();
     lsSet(LS,R);viewIntro();
   };
 }
@@ -192,6 +239,8 @@ function flat(){
 }
 function codebook(){
   var rows=[{variable:'pid',label:'가명ID',values:'SP-### 만성 척추통증군, FM-### 섬유근통군'},{variable:'group',label:'진단군',values:'SP=만성 척추통증, FM=섬유근통'},{variable:'wave',label:'측정 회차',values:'S1=기저, F6=6개월, F12=12개월'}];
+  ELIG_IN.concat(ELIG_EX).forEach(function(x){rows.push({variable:x[0],label:(x[0].indexOf('in')>0?'선정기준: ':'제외기준: ')+(typeof x[1]==='string'?x[1]:'SP '+x[1].SP+' / FM '+x[1].FM),values:'1=예, 0=아니오 (S1에서 연구담당자 판정)',section:'선정·제외기준'});});
+  rows.push({variable:'elig_ok',label:'선정·제외기준 충족',values:'1=충족(S1)',section:'선정·제외기준'});
   SV.sections.forEach(function(s){s.items.forEach(function(it){
     if(!it.id)return;
     var cond=s.cond?(' [응답 대상: '+JSON.stringify(s.cond)+']'):'';
