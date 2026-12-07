@@ -1,6 +1,6 @@
 # BPS-PPIS
 
-광주보건대학교 AI스포츠테크연구센터 · 한국연구재단 기본연구(RS-2026-25591593)
+광주보건대학교 NMS Lab(Novel Medical Science Lab) · 한국연구재단 기본연구(RS-2026-25591593)
 
 - `index.html` : 단계별 시작 화면
 - 1단계 통증 생물심리사회 평가 설문 : Apps Script 웹앱(별도 프로젝트, 기존 링크·QR 유지)
