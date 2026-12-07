@@ -158,6 +158,10 @@ function scores(){
   o.eq5d_profile=[1,2,3,4,5].map(function(i){return A['eq5d_'+i]||'';}).join('');
   if(R.meta.group==='FM'){var f1=sum(rng('fiqr_',1,9)),f2=sum(['fiqr_10','fiqr_11']),f3=sum(rng('fiqr_',12,21));o.fiqr_function=+(f1.t/3).toFixed(2);o.fiqr_overall=f2.t;o.fiqr_symptoms=+(f3.t/2).toFixed(2);o.fiqr_total=+(o.fiqr_function+o.fiqr_overall+o.fiqr_symptoms).toFixed(2);}
   o.psqi_global=psqi();
+  o.bmi=(A.q3&&A.q4)?+(A.q4/Math.pow(A.q3/100,2)).toFixed(1):'';
+  o.living_alone=typeof A.hh_size==='number'?(A.hh_size===1?1:0):'';
+  o.married=typeof A.marital==='number'?(A.marital===2?1:0):'';
+  o.income_cat=(typeof A.income==='number'&&A.income!==99)?A.income:'';
   return o;
 }
 function psqi(){
@@ -196,7 +200,7 @@ function codebook(){
     var vals=it.options?it.options.map(function(o){return o.v+'='+o.t;}).join('; '):(it.type==='nrs'?'0~10 ('+it.l+' ~ '+it.r+')':it.type==='yn'?'1=해당, 0=비해당':it.type==='number'?(it.min+'~'+it.max+' '+(it.unit||'')):it.type==='slider'?'0~100':it.type==='time'?'HH:MM':'자유 응답');
     rows.push({variable:it.id,label:it.text,values:vals,section:s.title+cond});
   });});
-  [['bpi_severity','BPI 통증 강도 평균(3~6번)'],['bpi_interference','BPI 일상 방해 평균(9a~9g)'],['odi_total','K-ODI 합계'],['odi_pct','K-ODI 장애 %'],['ndi_total','NDI-K 합계'],['ndi_pct','NDI-K 장애 %'],['rmdq_total','RMDQ 합계(0~24)'],['pcs_total','K-PCS 합계'],['pcs_rumination','K-PCS 반추(8~11)'],['pcs_magnification','K-PCS 과장(6,7,13)'],['pcs_helplessness','K-PCS 무력감(1~5,12)'],['tsk_total','TSK-11 합계(11~44)'],['hads_a','HADS 불안(홀수 문항)'],['hads_d','HADS 우울(짝수 문항)'],['csi_total','CSI-K 합계(0~100)'],['wpi_total','WPI(0~19)'],['sss_total','SSS(0~12)'],['fs_total','섬유근통 중증도 FS = WPI+SSS'],['eq5d_profile','EQ-5D-5L 건강상태 프로파일(5자리)'],['fiqr_function','FIQR 기능(합/3)'],['fiqr_overall','FIQR 전반적 영향(합)'],['fiqr_symptoms','FIQR 증상(합/2)'],['fiqr_total','FIQR 총점(0~100)'],['psqi_global','PSQI 총점(0~21)']].forEach(function(x){rows.push({variable:x[0],label:x[1],values:'자동 계산',section:'점수'});});
+  [['bpi_severity','BPI 통증 강도 평균(3~6번)'],['bpi_interference','BPI 일상 방해 평균(9a~9g)'],['odi_total','K-ODI 합계'],['odi_pct','K-ODI 장애 %'],['ndi_total','NDI-K 합계'],['ndi_pct','NDI-K 장애 %'],['rmdq_total','RMDQ 합계(0~24)'],['pcs_total','K-PCS 합계'],['pcs_rumination','K-PCS 반추(8~11)'],['pcs_magnification','K-PCS 과장(6,7,13)'],['pcs_helplessness','K-PCS 무력감(1~5,12)'],['tsk_total','TSK-11 합계(11~44)'],['hads_a','HADS 불안(홀수 문항)'],['hads_d','HADS 우울(짝수 문항)'],['csi_total','CSI-K 합계(0~100)'],['wpi_total','WPI(0~19)'],['sss_total','SSS(0~12)'],['fs_total','섬유근통 중증도 FS = WPI+SSS'],['eq5d_profile','EQ-5D-5L 건강상태 프로파일(5자리)'],['fiqr_function','FIQR 기능(합/3)'],['fiqr_overall','FIQR 전반적 영향(합)'],['fiqr_symptoms','FIQR 증상(합/2)'],['fiqr_total','FIQR 총점(0~100)'],['psqi_global','PSQI 총점(0~21)'],['bmi','체질량지수 kg/m²'],['living_alone','1인 가구(1=혼자 삶, 0=동거인 있음)'],['married','배우자 있음(1=기혼, 0=미혼·사별·이혼·별거)'],['income_cat','월평균 가구소득 1~7(모름·무응답은 결측)']].forEach(function(x){rows.push({variable:x[0],label:x[1],values:'자동 계산',section:'점수'});});
   return rows;
 }
 function post(p){if(!CFG.endpoint)return Promise.reject(new Error('no endpoint'));return fetch(CFG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});}
