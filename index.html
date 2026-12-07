@@ -29,6 +29,20 @@ a.tile:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.07)}
 .stage-h .sheet{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:980px;padding:6px 14px;text-decoration:none;white-space:nowrap;transition:background .2s}
 .stage-h .sheet:hover{background:#f0f5ff}
 @media(max-width:720px){.stage-h{flex-wrap:wrap}}
+.stage-h .acts{margin-left:auto;display:flex;gap:8px;align-self:center;flex-wrap:wrap}
+.stage-h .acts .sheet{margin-left:0}
+.lockbg{position:fixed;inset:0;background:rgba(0,0,0,.32);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.lockbg.on{display:flex}
+.lockbox{background:#fff;border-radius:22px;padding:26px;width:100%;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.lockbox h3{margin:0 0 6px;font-size:19px}
+.lockbox p{margin:0 0 14px;font-size:13px;color:var(--sub);line-height:1.6}
+.lockbox input{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;outline:none;letter-spacing:.2em}
+.lockbox input:focus{border-color:var(--blue)}
+.lockbox .msg{min-height:18px;font-size:13px;color:#d70015;margin-top:8px}
+.lockbox .row2{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.lockbox button{font-size:15px;font-weight:600;border:0;border-radius:980px;padding:9px 18px;cursor:pointer}
+.lockbox .b1{background:#f2f2f7;color:var(--ink)}
+.lockbox .b2{background:var(--blue);color:#fff}
 .foot{margin-top:48px;font-size:12px;color:var(--sub);line-height:1.7}
 </style>
 </head>
@@ -41,7 +55,7 @@ a.tile:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.07)}
     <p>통증의 생물심리사회적 평가와 멀티모달 생체신호 기반 통증 표현형 연구. 연구 단계에 맞는 설문과 과제를 선택해 주십시오.</p>
   </div>
 
-  <div class="stage-h"><span class="n">1단계</span><h2>통증 평가 영역 구조와 단축형 개발</h2><a class="sheet" href="https://docs.google.com/spreadsheets/d/164hJC4cdPhU0S1DYYLasdFT-P815ym0QXiH_9vhyaUY/edit" target="_blank" rel="noopener">응답 시트 이동하기 ↗</a></div>
+  <div class="stage-h"><span class="n">1단계</span><h2>통증 평가 영역 구조와 단축형 개발</h2><div class="acts"><a class="sheet" href="https://docs.google.com/spreadsheets/d/164hJC4cdPhU0S1DYYLasdFT-P815ym0QXiH_9vhyaUY/edit" target="_blank" rel="noopener">응답 시트 이동하기 ↗</a><a class="sheet" href="#" id="pinfo">참가자 정보 🔒</a></div></div>
   <div class="d muted">지역사회 성인 대상 단면 조사</div>
   <div class="tiles">
     <div class="tile">
@@ -80,5 +94,17 @@ a.tile:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.07)}
 
   <div class="foot"><img src="assets/nmslab-logo.png" alt="NMS Lab" style="height:22px;width:auto;opacity:.8;display:block;margin-bottom:10px">모든 자료는 가명ID 또는 응답 코드로만 저장됩니다. 한국연구재단 기본연구 지원 과제(RS-2026-25591593).</div>
 </div>
+<div class="lockbg" id="lock"><div class="lockbox"><h3>참가자 정보</h3><p>사례비·연락처 정보가 담긴 시트입니다. 비밀번호를 입력해 주십시오.</p><input type="password" id="lockpw" inputmode="numeric" autocomplete="off"><div class="msg" id="lockmsg"></div><div class="row2"><button class="b1" id="lockno">취소</button><button class="b2" id="lockok">이동하기</button></div></div></div>
+<script>
+(function(){var H="03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",U="aHR0cHM6Ly9kb2NzLmdvb2dsZS5jb20vc3ByZWFkc2hlZXRzL2QvMXFQSm50REZIeFVJdHQ2aDRIb2RkRlNCRjVZVnB4ajM5VS1kRFlaWTBlVXMvZWRpdA==",bg=document.getElementById('lock'),pw=document.getElementById('lockpw'),msg=document.getElementById('lockmsg');
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');}
+function open_(){pw.value='';msg.textContent='';bg.classList.add('on');setTimeout(function(){pw.focus();},50);}
+function close_(){bg.classList.remove('on');}
+function go(){var w=window.open('','_blank');crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw.value)).then(function(d){if(hex(d)===H){close_();if(w)w.location=atob(U);else location.href=atob(U);}else{if(w)w.close();msg.textContent='비밀번호가 맞지 않습니다.';pw.select();}});}
+document.getElementById('pinfo').onclick=function(e){e.preventDefault();open_();};
+document.getElementById('lockno').onclick=close_;document.getElementById('lockok').onclick=go;
+pw.onkeydown=function(e){if(e.key==='Enter')go();if(e.key==='Escape')close_();};
+bg.onclick=function(e){if(e.target===bg)close_();};})();
+</script>
 </body>
 </html>
