@@ -39,7 +39,7 @@ var TASKS=[
 /* ---------- 화면: 시작 ---------- */
 function viewStart(){
   var draft=lsGet(LS_DRAFT,null), q=lsGet(LS_QUEUE,[]);
-  var h='<div class="wrap"><div class="top"><a class="brand" href="../" style="text-decoration:none">← BPS-PPIS</a><div class="brand">ver '+esc(CFG.version||'')+'</div></div>';
+  var h='<div class="wrap"><div class="top"><a class="brand" href="../" style="text-decoration:none;display:flex;align-items:center;gap:10px"><img src="../assets/nmslab-logo.png" alt="NMS Lab" style="height:22px;width:auto">← BPS-PPIS</a><div class="brand">ver '+esc(CFG.version||'')+'</div></div>';
   h+='<h1>표준 과제 세션</h1><p class="sub">만성 척추통증 및 섬유근통 멀티모달 생체신호 코호트 · 부속 문서(파일 10) 표준 과제 프로토콜</p>';
   if(draft&&draft.meta){h+='<div class="card"><h2>진행 중인 세션이 있습니다</h2><p class="muted">'+esc(draft.meta.pid)+' · '+esc(draft.meta.wave)+' · 시작 '+esc(draft.meta.start)+'</p><div class="row mt"><button class="btn" id="resume">이어서 진행</button><button class="btn sec" id="discard">이 기기에서 지우기</button></div></div>';}
   if(q.length){h+='<div class="card"><h2>전송 대기 '+q.length+'건</h2><p class="muted">네트워크가 연결되면 다시 전송합니다.</p><div class="row mt"><button class="btn sec" id="flush">지금 다시 전송</button></div></div>';}
@@ -49,7 +49,7 @@ function viewStart(){
     '<div><label class="f">측정자 1 (과제 진행·압력 자극)</label><input type="text" id="op1" placeholder="이니셜"></div>'+
     '<div><label class="f">측정자 2 (신호 모니터링·기록)</label><input type="text" id="op2" placeholder="이니셜"></div>'+
     '<div><label class="f">우세손</label><select id="hand"><option value="R">오른손 (자극: 왼손 엄지)</option><option value="L">왼손 (자극: 오른손 엄지)</option></select></div>'+
-    '<div><label class="f">측정 거점</label><select id="site"><option>AI헬스케어 동구타워</option><option>AI스포츠테크연구센터</option><option>스마트케어빌리지</option></select></div>'+
+    '<div><label class="f">측정 거점</label><select id="site"><option>AI헬스케어 동구타워 1층 라이프로그센터</option><option>AI헬스케어 동구타워 3층 테스트베드</option><option>스마트케어빌리지</option></select></div>'+
   '</div><div id="err"></div><div class="row end mt"><button class="btn" id="go">세션 시작</button></div></div>';
   h+='<div class="card"><h3>사용 안내</h3><p class="muted">참여자용 모니터에 이 화면을 전체화면(F11 또는 ⌃⌘F)으로 띄우고, 컴퓨터 과제는 키보드로 응답합니다. 과제 중 Esc 키를 누르면 측정자 화면으로 돌아오며 중단 사유를 기록합니다. 모든 자료는 가명ID로만 저장되고, 세션 종료 시 서버로 전송되며 기기에도 백업 파일이 저장됩니다.</p></div></div>';
   $app.innerHTML=h;
