@@ -42,7 +42,7 @@ function required(it){return it.required!==false&&it.type!=='yn';}
 /* ---------- 시작(연구진) ---------- */
 function viewStart(){
   var d=lsGet(LS,null),q=lsGet(LQ,[]);
-  var h='<div class="wrap"><div class="top"><div class="brand">BPS-PPIS · 본 코호트 · 태블릿 전자설문</div><div class="brand">연구진 화면</div></div><h1>설문 시작</h1><p class="sub">연구담당자가 가명ID를 입력한 뒤 태블릿을 연구대상자에게 전달합니다.</p>';
+  var h='<div class="wrap"><div class="top"><a class="brand" href="../" style="text-decoration:none;display:flex;align-items:center;gap:10px"><img src="../assets/nmslab-logo.png" alt="NMS Lab" style="height:22px;width:auto">← BPS-PPIS</a><div class="brand">연구진 화면</div></div><h1>설문 시작</h1><p class="sub">연구담당자가 가명ID를 입력한 뒤 태블릿을 연구대상자에게 전달합니다.</p>';
   if(d&&d.meta)h+='<div class="card"><h2>진행 중인 응답</h2><p class="muted">'+esc(d.meta.pid)+' · '+esc(d.meta.wave)+' · 시작 '+esc(d.meta.start)+'</p><div class="row mt"><button class="btn" id="resume">이어서 응답</button><button class="btn sec" id="discard">지우기</button></div></div>';
   if(q.length)h+='<div class="card"><h2>전송 대기 '+q.length+'건</h2><div class="row mt"><button class="btn sec" id="flush">다시 전송</button></div></div>';
   h+='<div class="card"><div class="grid2"><div><label class="f">가명ID (SP-001 또는 FM-001)</label><input type="text" id="pid" placeholder="SP-001" autocomplete="off"></div><div><label class="f">측정 회차</label><select id="wave"><option value="S1">S1 기저</option><option value="F6">F6 6개월 추적</option><option value="F12">F12 12개월 추적</option></select></div><div><label class="f">연구담당자</label><input type="text" id="staff" placeholder="이니셜"></div></div><div id="err"></div><div class="row end mt"><button class="btn" id="go">연구대상자 응답 시작</button></div></div></div>';
