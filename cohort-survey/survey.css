@@ -1,0 +1,28 @@
+.prog{position:sticky;top:0;z-index:5;background:rgba(245,245,247,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:12px 20px}
+.prog .bar{height:4px;background:#e5e5ea;border-radius:4px;overflow:hidden;max-width:840px;margin:0 auto}
+.prog .bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.prog .lb{max-width:840px;margin:6px auto 0;font-size:12px;color:var(--sub);display:flex;justify-content:space-between}
+.sec-t{font-size:13px;color:var(--blue);font-weight:600;letter-spacing:.02em}
+.q{background:#fff;border-radius:var(--r);padding:20px;margin-top:14px}
+.q.bad{box-shadow:0 0 0 2px var(--red)}
+.q .qt{font-size:18px;font-weight:600;line-height:1.5}
+.q .qn{color:var(--sub);font-size:13px;margin-bottom:4px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opt{font:inherit;font-size:16px;text-align:left;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;line-height:1.45}
+.opt.on{background:#e8f1fd;border-color:var(--blue);color:#0b3d91;font-weight:600}
+.opts.inline .opt{flex:1 1 auto;text-align:center;min-width:64px}
+.nrs10{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin-top:12px}
+.nrs10 button{font:inherit;font-size:17px;font-weight:600;padding:13px 0;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.nrs10 button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.anch{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:6px;gap:12px}
+.anch span:last-child{text-align:right}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.areas .opt{font-size:15px}
+.ag{grid-column:1/-1;font-size:13px;color:var(--sub);margin-top:6px}
+.note2{font-size:15px;color:#1d3a6e;background:#f5f8ff;border-radius:12px;padding:12px 14px;margin-top:14px}
+.ins{font-size:15px;color:var(--sub);margin-top:8px;line-height:1.7}
+.navb{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+input[type=range]{width:100%;margin-top:18px}
+.vas{font-size:40px;font-weight:700;text-align:center;margin-top:6px}
+@media(max-width:640px){.nrs10{grid-template-columns:repeat(6,1fr)}.areas{grid-template-columns:1fr}}
