@@ -49,7 +49,7 @@ function viewStart(){
     '<div><label class="f">측정자 1 (과제 진행·압력 자극)</label><input type="text" id="op1" placeholder="이니셜"></div>'+
     '<div><label class="f">측정자 2 (신호 모니터링·기록)</label><input type="text" id="op2" placeholder="이니셜"></div>'+
     '<div><label class="f">우세손</label><select id="hand"><option value="R">오른손 (자극: 왼손 엄지)</option><option value="L">왼손 (자극: 오른손 엄지)</option></select></div>'+
-    '<div><label class="f">측정 거점</label><select id="site"><option>AI헬스케어 동구타워 1층 라이프로그센터</option><option>AI헬스케어 동구타워 3층 테스트베드</option><option>스마트케어빌리지</option></select></div>'+
+    '<div><label class="f">측정 거점</label><select id="site"><option>광주보건대학교 바울관 1층 AI스포츠테크연구센터</option></select></div>'+
   '</div><div id="err"></div><div class="row end mt"><button class="btn" id="go">세션 시작</button></div></div>';
   h+='<div class="card"><h3>사용 안내</h3><p class="muted">참여자용 모니터에 이 화면을 전체화면(F11 또는 ⌃⌘F)으로 띄우고, 컴퓨터 과제는 키보드로 응답합니다. 과제 중 Esc 키를 누르면 측정자 화면으로 돌아오며 중단 사유를 기록합니다. 모든 자료는 가명ID로만 저장되고, 세션 종료 시 서버로 전송되며 기기에도 백업 파일이 저장됩니다.</p></div></div>';
   $app.innerHTML=h;
